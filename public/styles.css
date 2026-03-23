@@ -1,0 +1,163 @@
+/* ── Reset ── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── Base ── */
+body {
+  font-family: 'Inter', sans-serif;
+  background: #0f172a;
+  color: #f1f5f9;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* ── Layout ── */
+.page {
+  width: 100%;
+  max-width: 900px;
+}
+
+/* ── Header ── */
+.header {
+  margin-bottom: 40px;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+/* ── Search ── */
+.container {
+  display: flex;
+  background: #1e293b;
+  border-radius: 10px;
+  padding: 6px;
+  margin-bottom: 25px;
+}
+
+form {
+  display: flex;
+  width: 100%;
+}
+
+input {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+input::placeholder {
+  color: #64748b;
+}
+
+input:focus {
+  outline: none;
+}
+
+button {
+  background: #6366f1;
+  border: none;
+  padding: 10px 16px;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #4f46e5;
+}
+
+/* ── Error ── */
+.error-box {
+  background: #7f1d1d;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+}
+
+/* ── Dashboard ── */
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* ── Card ── */
+.card {
+  background: #1e293b;
+  padding: 18px;
+  border-radius: 12px;
+}
+
+/* ── Weather ── */
+.card-weather {
+  grid-column: 1 / -1;
+}
+
+.weather-city {
+  font-size: 1.4rem;
+  margin-bottom: 6px;
+}
+
+.weather-cond {
+  color: #94a3b8;
+  margin-bottom: 12px;
+}
+
+.stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  background: #0f172a;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+/* ── News ── */
+.news-item {
+  padding: 8px;
+  border-bottom: 1px solid #334155;
+  font-size: 0.85rem;
+}
+
+.news-item:last-child {
+  border-bottom: none;
+}
+
+/* ── Quote ── */
+.quote {
+  font-style: italic;
+  margin-bottom: 10px;
+}
+
+.author {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+}

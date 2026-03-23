@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Dashboard</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>Smart Dashboard</h1>
+    <p class="subtitle">Weather · News · Inspiration</p>
+  </div>
+
+  <!-- Search -->
+  <div class="container">
+    <form method="POST" action="/">
+      <input 
+        type="text" 
+        name="city" 
+        placeholder="Search city..."
+        value="<%= data ? data.city : '' %>"
+        required
+      >
+      <button type="submit">Search</button>
+    </form>
+  </div>
+
+  <!-- Error -->
+  <% if (error) { %>
+    <div class="error-box"><%= error %></div>
+  <% } %>
+
+  <!-- Dashboard -->
+  <% if (data) { %>
+  <div class="dashboard">
+
+    <!-- Weather -->
+    <div class="card card-weather">
+      <div class="weather-city">
+        <%= data.weather.location.name %>, <%= data.weather.location.country %>
+      </div>
+      <div class="weather-cond">
+        <%= data.weather.current.condition.text %>
+      </div>
+
+      <div class="stats">
+        <div class="stat">🌡 <%= data.weather.current.temp_c %>°C</div>
+        <div class="stat">🤗 <%= data.weather.current.feelslike_c %>°C</div>
+        <div class="stat">💧 <%= data.weather.current.humidity %>%</div>
+        <div class="stat">🌬 <%= data.weather.current.wind_kph %> kph</div>
+      </div>
+    </div>
+
+    <!-- News -->
+    <div class="card">
+      <h3>📰 News</h3>
+
+      <% if (data.news && data.news.length > 0) { %>
+        <% data.news.forEach(article => { %>
+          <div class="news-item"><%= article.title %></div>
+        <% }) %>
+      <% } else { %>
+        <div class="news-item">No news available</div>
+      <% } %>
+    </div>
+
+    <!-- Quote -->
+    <div class="card">
+      <h3>💬 Quote</h3>
+      <div class="quote"><%= data.quote.q %></div>
+      <div class="author">— <%= data.quote.a %></div>
+    </div>
+
+  </div>
+  <% } %>
+
+</div>
+
+</body>
+</html>
